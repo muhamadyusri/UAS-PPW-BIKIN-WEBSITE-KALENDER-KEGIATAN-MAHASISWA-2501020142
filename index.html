@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalender Kegiatan Mahasiswa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Kalender Kegiatan Mahasiswa</h1>
+    <p>Cari kegiatan kampus yang sesuai dengan minatmu.</p>
+  </header>
+
+  <main>
+    <section class="pencarian">
+      <div class="field">
+        <label for="cari">Cari kegiatan</label>
+        <input type="search" id="cari" placeholder="Ketik kata kunci...">
+      </div>
+      <div class="filter">
+        <button type="button" class="chip aktif" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="chip" data-filter="diri" aria-pressed="false">Pengembangan diri</button>
+        <button type="button" class="chip" data-filter="akademik" aria-pressed="false">Akademik</button>
+        <button type="button" class="chip" data-filter="sosial" aria-pressed="false">Sosial</button>
+      </div>
+    </section>
+
+    <p class="pesan kosong" id="kosong" role="status" hidden>Kegiatan tidak ditemukan. Coba kata kunci lain.</p>
+
+    <section class="kartu">
+      <article class="card item" data-id="seminar" data-kategori="diri">
+        <span class="tag">Pengembangan diri</span>
+        <h2>Seminar karier</h2>
+        <p>Dapatkan wawasan karier dan persiapan memasuki dunia kerja.</p>
+      </article>
+      <article class="card item" data-id="workshop" data-kategori="akademik">
+        <span class="tag">Akademik</span>
+        <h2>Workshop portofolio</h2>
+        <p>Susun karya dan portofolio melalui kegiatan praktik.</p>
+      </article>
+      <article class="card item" data-id="bersih" data-kategori="sosial">
+        <span class="tag">Sosial</span>
+        <h2>Aksi bersih pesisir</h2>
+        <p>Ikut menjaga kebersihan lingkungan pesisir.</p>
+      </article>
+    </section>
+
+    <section class="jadwal">
+      <h2 class="judul">Jadwal Kegiatan</h2>
+      <table>
+        <thead>
+          <tr><th>Kegiatan</th><th>Waktu</th><th>Lokasi</th></tr>
+        </thead>
+        <tbody>
+          <tr data-id="seminar"><td>Seminar karier</td><td>09.00</td><td>Aula FTTK</td></tr>
+          <tr data-id="workshop"><td>Workshop portofolio</td><td>13.00</td><td>Lab Komputer</td></tr>
+          <tr data-id="bersih"><td>Aksi bersih pesisir</td><td>08.00</td><td>Titik kumpul kampus</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <form id="form" novalidate>
+      <h2 class="judul">Sampaikan Minatmu</h2>
+      <div class="field">
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" placeholder="Nama lengkap" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="nama@email.com" required>
+      </div>
+      <div class="field">
+        <label for="topik">Topik</label>
+        <select id="topik" required>
+          <option value="" id="opsi-awal">Pilih: Pendaftaran / Kolaborasi / Informasi jadwal</option>
+          <option>Pendaftaran</option>
+          <option>Kolaborasi</option>
+          <option>Informasi jadwal</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="isi">Pesan</label>
+        <textarea id="isi" placeholder="Tulis pesanmu..." required></textarea>
+      </div>
+      <p class="pesan" id="status" role="status" hidden></p>
+      <button type="submit" class="kirim">Kirim Minat</button>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
